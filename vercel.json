@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/cadastro-empresa", "destination": "/index.html" },
+    { "source": "/registro-empresa", "destination": "/index.html" }
+  ]
+}
