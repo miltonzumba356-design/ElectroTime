@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, CalendarCheck, Check, ChevronLeft, ChevronRight, Play, Rocket, ScanFace, Users } from 'lucide-react'
+import { ArrowRight, CalendarCheck, Check, ChevronLeft, ChevronRight, Play, Rocket, ScanFace, ShieldCheck, Users } from 'lucide-react'
 import { BioScene, CardReader, Device, FaceTerminal, FingerReader } from './Art'
 import { CutoutVideo } from './CutoutVideo'
 
@@ -138,7 +138,7 @@ export function Biometrics() {
         <p>O ElectroTime trabalha com leitores Hikvision e ZKTeco. Pode juntar vários, em locais diferentes, e ver todas as leituras na mesma lista.</p>
         <div className="actions">
           <a href="#contacto" className="btn btn-dark">Pedir demonstração <ChevronRight size={18} /></a>
-          <a href="#perguntas" className="btn btn-accent">Já tenho leitores</a>
+          <a href="#leitores" className="btn btn-accent">Já tenho leitores</a>
         </div>
       </div>
       <div className="devices">
@@ -169,6 +169,30 @@ export function Facts() {
         ))}
       </dl>
       <a href="/cadastro-empresa" aria-label="Cadastrar empresa"><ArrowRight size={24} /></a>
+    </section>
+  )
+}
+
+export function Readers() {
+  return (
+    <section id="leitores" className="wrap wrap-wide readers">
+      <svg className="readers-art" viewBox="-4 -4 268 218" aria-hidden="true"><FingerReader /></svg>
+      <span className="readers-stripe" aria-hidden="true" />
+      <div className="intro-copy">
+        <p className="kicker">Leitores compatíveis</p>
+        <h2>Já tem leitores?{' '}<br /><em>Ligue-os ao ElectroTime.</em></h2>
+        <p>Trabalhamos com leitores Hikvision e ZKTeco. Diga‑nos que modelo tem na empresa e confirmamos a ligação consigo.</p>
+        <div className="actions">
+          <a href="#contacto" className="btn btn-dark">Confirmar o meu leitor <ArrowRight size={18} /></a>
+          <a href="#biometria" className="btn btn-white">Ver formas de marcar</a>
+        </div>
+      </div>
+      <div className="readers-photos">
+        <div className="reader reader-main"><img src="/media/readers/hikvision.webp" alt="Leitor de impressão digital Hikvision, com ecrã e teclado" width={434} height={458} loading="lazy" /></div>
+        <div className="reader reader-family"><img src="/media/readers/zkteco-familia.webp" alt="Vários modelos de leitores ZKTeco" width={308} height={162} loading="lazy" /></div>
+        <div className="reader reader-second"><img src="/media/readers/zkteco-iclock.webp" alt="Leitor ZKTeco iClock 260" width={391} height={309} loading="lazy" /></div>
+        <p className="readers-chip"><span><ShieldCheck size={24} aria-hidden="true" /></span><strong>Hikvision e ZKTeco</strong>Marcas compatíveis</p>
+      </div>
     </section>
   )
 }

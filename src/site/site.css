@@ -120,6 +120,19 @@
 .facts dt { align-self: end; font-size: 16px; line-height: 22px; color: #cfdcf3; } .facts dd { align-self: start; font-family: var(--display); font-size: 21px; line-height: 27px; font-weight: 600; }
 .facts a { width: 58px; display: grid; place-items: center; background: var(--orange); border-radius: 0 28px 0 0; } .facts a svg { color: #1c0d00; }
 
+/* Leitores compatíveis */
+.readers { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1.08fr; gap: 32px; align-items: center; margin-top: clamp(64px, 7vw, 96px); padding: 56px 0 56px clamp(28px, 5vw, 72px); border-radius: 44px; background: linear-gradient(115deg, #e3eefc, #c4daf8 62%, #b3cef4); }
+.site .readers { scroll-margin-top: 92px; }
+.readers-art { position: absolute; left: 2%; bottom: -190px; width: 50%; fill: none; stroke: var(--blue); stroke-width: 1; opacity: .2; } .readers-art .accent { stroke: var(--blue); }
+.readers .intro-copy { position: relative; } .readers .intro-copy > p:not(.kicker) { max-width: 460px; font-size: 18px; line-height: 27px; color: #33425f; }
+.readers-stripe { position: absolute; right: 0; top: 43%; width: 34%; height: 64px; background: linear-gradient(90deg, var(--blue) calc(100% - 30px), var(--orange) calc(100% - 30px)); }
+.readers-photos { position: relative; width: 100%; max-width: 640px; aspect-ratio: 640 / 500; margin-inline: auto; }
+.reader { position: absolute; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 0 0 9px rgb(255 255 255 / .5), 0 26px 44px -16px rgb(6 25 74 / .38); }
+.reader img { width: 72%; height: auto; mix-blend-mode: multiply; }
+.reader-main { left: 31%; top: 1.5%; width: 57%; } .reader-family { left: 0; top: 12%; width: 34%; } .reader-family img { width: 86%; } .reader-second { left: 12%; top: 50%; width: 38%; } .reader-second img { width: 78%; }
+.readers-chip { position: absolute; right: 5%; bottom: 4%; display: grid; grid-template-columns: auto 1fr; column-gap: 13px; align-items: center; padding: 13px 20px 13px 13px; border-radius: 18px; background: #fff; box-shadow: 0 18px 36px -14px rgb(6 25 74 / .4); font-size: 14px; line-height: 20px; white-space: nowrap; }
+.readers-chip span { grid-row: span 2; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 13px; background: #fde5d4; color: #c44f00; } .readers-chip strong { align-self: end; color: var(--ink); font-size: 16px; }
+
 /* Capítulos */
 .chapter { max-width: 620px; display: grid; gap: 18px; margin-bottom: clamp(36px, 5vw, 60px); }
 .chapter p { font-size: 19px; line-height: 28px; max-width: 540px; text-wrap: pretty; }
@@ -263,7 +276,7 @@
 @media (max-width: 1120px) and (min-width: 861px) and (orientation: landscape) { .month-scene { --w: 112vw; left: -12vw; top: 48px; mask-image: linear-gradient(transparent, #000 50px, #000 76%, transparent); } .month-copy { width: 31vw; } }
 @media (max-width: 860px), (max-width: 1120px) and (orientation: portrait) {
   /* O monitor ocupa a largura e o texto passa para baixo */
-  .month-scene { --w: max(148vw, min(194vw, 100svh)); left: calc(50vw - .662 * var(--w)); top: 44px; }
+  .month-scene { --w: max(148vw, min(194vw, 100svh)); left: calc(50vw - .662 * var(--w)); top: 44px; mask-image: none; }
   .month-view::before { background: linear-gradient(180deg, var(--navy) 44px, rgb(6 25 74 / 0) 66px, rgb(6 25 74 / 0) calc(44px + 36 * var(--m)), var(--navy) calc(44px + 50 * var(--m))); }
   .month-view { --m: max(1.48vw, min(1.94vw, 1svh)); background: var(--navy); }
   .month-copy { left: 24px; right: 24px; width: auto; max-width: 620px; top: auto; bottom: max(20px, 4svh); translate: none; gap: 10px; }
@@ -287,17 +300,24 @@
   .foot-grid { grid-template-columns: 1fr 1fr; } .foot-grid > div { grid-column: 1 / -1; }
   .wrap-wide { width: calc(100% - 40px); } .laptop-lid { margin-inline: 2.5%; padding: 8px 8px 11px; } .laptop-base { height: 12px; }
   .demo-close { flex-direction: column; align-items: flex-start; }
+  .readers { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 40px 24px 32px; border-radius: 30px; } .readers-art { width: 110%; bottom: auto; top: 90px; opacity: .1; }
+  .readers-stripe { top: auto; bottom: 25%; height: 44px; width: 50%; } .readers-photos { max-width: 520px; }
   .split, .questions, .contact { grid-template-columns: minmax(0, 1fr); gap: 40px; } .phone-stage { padding: 32px 20px; order: 1; } .phone { max-width: 250px; }
   .steps { margin-inline: 0; }
-  .manage .window { overflow-x: auto; } .manage .screen { width: 780px; max-width: none; margin-left: -124px; }
-  .tabs { width: 100%; } .tabs button { padding: 0 17px; flex: 1 0 auto; }
+  .tabs { width: 100%; } .tabs button { padding: 0 6px; flex: 1 1 auto; }
   .phones { display: flex; overflow-x: auto; margin-inline: -20px; padding-inline: 20px; scroll-snap-type: x mandatory; scroll-padding: 20px; scrollbar-width: none; gap: 14px; } .phones figure { flex: 0 0 82%; scroll-snap-align: start; } .phone-card { height: 420px; }
   .films { grid-template-columns: 1fr 1fr; gap: 28px 14px; } .film strong { font-size: 18px; line-height: 24px; }
   .sectors { flex-direction: column; height: 640px; } .sector-copy { padding: 50px 20px 18px; }
 }
 @media (max-width: 560px) {
-  .try-stage { width: 210%; margin-left: -110%; }
+  /* Mocks de computador: ecrã inteiro, em 16:9, quase de margem a margem */
+  .laptop, .manage .window { margin-inline: -12px; }
+  .laptop-lid { margin-inline: 3.5%; padding: 6px 6px 9px; border-radius: 13px 13px 0 0; } .laptop-view { border-radius: 5px; }
+  .laptop-base { height: 9px; border-radius: 2px 2px 10px 10px; } .laptop-base::before { height: 4px; }
+  .manage .window { border-radius: 10px; } .tabs button { font-size: 14.5px; }
+  .cursor svg { width: 17px; height: 17px; } .cursor i { left: -14px; top: -14px; width: 30px; height: 30px; } .hotspot { border-radius: 6px; }
   .demo { gap: 26px; } .demo-side ol { grid-template-columns: minmax(0, 1fr); }
+  .readers .btn { width: 100%; } .readers .actions { width: 100%; } .readers-photos { aspect-ratio: 1 / 1.14; } .reader-main { left: 25%; width: 69%; } .reader-family { left: 0; top: 4%; } .reader-second { left: 2%; top: 42%; width: 42%; } .readers-chip { right: 0; bottom: 0; }
   .ways, .facts dl { grid-template-columns: minmax(0, 1fr); } .devices { grid-template-columns: minmax(0, 1fr); gap: 32px; } .device-circle { width: 230px; margin: auto; }
   .films { grid-template-columns: minmax(0, 1fr); }
   .contact form { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; }
